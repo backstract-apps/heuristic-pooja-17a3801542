@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: heuristic-pooja-17a3801542-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: heuristic-pooja-17a3801542
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

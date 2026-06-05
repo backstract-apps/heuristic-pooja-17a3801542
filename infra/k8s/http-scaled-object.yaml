@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: heuristic-pooja-17a3801542-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-2-backstractelb-adafb3-coll-ab73b2760a814b5987f1610b4e587024/ # e.g. /infallible-naveen-... heuristic-pooja-17a3801542/
+  scaleTargetRef:
+    name: heuristic-pooja-17a3801542-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: heuristic-pooja-17a3801542-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
